@@ -41,8 +41,9 @@ ThinkCentre (Proxmox VE 9.2)
 | 6 | [Acceso remoto seguro (Tailscale, sin abrir puertos)](docs/06-tailscale.md) | ✅ |
 | 7 | [Monitor de sismos de Panamá (avisos al celular y Alexa)](docs/07-sismos.md) | ✅ |
 | 8 | [Endurecimiento del host (SSH con llave, 2FA, fail2ban, SMART y avisos, parches automáticos, fix de la NIC; firewall en curso)](docs/08-endurecimiento-host.md) | 🔄 |
-| 9 | [Laboratorio: Windows Server con Active Directory](docs/09-laboratorio-windows-server.md) (Kali pendiente) | 🔄 |
+| 9 | [Laboratorio: Windows Server con Active Directory](docs/09-laboratorio-windows-server.md) | 🔄 |
 | 10 | [SIEM con Wazuh (VM 104)](docs/10-wazuh.md): servidor instalado, agentes en el Windows Server y el host | 🔄 |
+| 11 | [Canarios de Active Directory (AD-Canaries) detectados en Wazuh](docs/11-ad-canaries.md) | 🔄 |
 
 Errores y lo aprendido de ellos: [lecciones.md](docs/lecciones.md).
 
@@ -88,9 +89,13 @@ En orden de prioridad.
 **Laboratorio (VM 103)**
 - [x] Licencia Evaluation revisada: 121 días restantes el 2026-10-30 (vence a fines de febrero de 2027).
 - [x] Agente de Wazuh `winserver-dc` activo (2026-10-30, [fase 10](docs/10-wazuh.md#6-primer-agente-windows-server-winserver-dc)).
-- [ ] RDP desde la PC con `xfreerdp3` falla (`LOGON_FAILURE`); desde la laptop sí entra.
+- [ ] RDP desde la PC con `xfreerdp3` falla (`LOGON_FAILURE`); desde la laptop sí entra. Causa probable: falta `/d:EMPRESA` y FreeRDP intenta Kerberos con un dominio por defecto.
 - [ ] Pasar disco y red a VirtIO + QEMU guest agent; desinstalar las Guest Additions de VirtualBox.
 - [ ] Borrar `/mnt/pve/hdd1/import/winserver.vdi`.
+
+**Canarios de AD (fase 11)** — detalle en la [fase 11](docs/11-ad-canaries.md#pendiente)
+- [ ] Escenarios pendientes, retiro con `-Revert` y `logall` apagado de nuevo.
+- [ ] `krbtgt` fuera de *Remote Desktop Users* y borrar la cuenta de la prueba de persistencia.
 
 **Limpieza y deuda**
 - [x] Borrar `/root/nextcloud-data.old` del CT 100 (2026-10-15).

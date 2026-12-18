@@ -56,3 +56,11 @@
 **Qué pasó:** con la cuenta de Gmail recién creada para el servidor, Google no dejaba activar la verificación en 2 pasos y sin ella no se puede crear la contraseña de aplicación ("La opción de configuración que buscas no está disponible para tu cuenta").
 **Causa:** un filtro antifraude de Google. Una cuenta nueva que cambia su seguridad desde un navegador sin historial parece sospechosa.
 **Lección:** crear la cuenta de avisos con tiempo, hacer la configuración de seguridad desde un dispositivo donde ya tenga la sesión iniciada (el celular) y no reintentar seguido. Mientras tanto se envía desde otra cuenta y se cambia cuando Google la libere.
+| `archives.json` de Wazuh vacío con `logall` en `yes` | `logall` y `logall_json` declarados dos veces en `ossec.conf`, la segunda en `no` | Borrar los duplicados. Ante un ajuste que "no hace nada", buscar si está repetido (`grep -n`) |
+| `wazuh-logtest` no dispara las reglas de Windows | Decodifica el evento como JSON plano, sin la ubicación *EventChannel* | Validar las reglas de Windows en vivo, con eventos reales |
+| Script de alertas falla con `KeyError: 'win'` | Alertas que no son de Windows también contenían el texto buscado | Leer el JSON con `.get()` y no suponer que todos los campos existen |
+| `unzip` de AdFind pide contraseña | joeware cifra el `.exe` para que los antivirus no lo borren al descargar | La contraseña viene en `password.txt`, dentro del mismo zip |
+| SharpHound falla con `BadImageFormatException` (`0x800700E1`) aunque su carpeta está excluida | AMSI analiza las librerías que carga en memoria, y las exclusiones de carpeta no aplican | Es una detección, no un error: documentarla como evidencia |
+| La segunda enumeración no generó alerta de nivel 12 | `ignore` en una regla de Wazuh silencia la regla entera, no por sesión | Usar un `ignore` corto o aceptar varias alertas por sesión |
+| `xfreerdp3` da `LOGON_FAILURE` con `Client '…@ATHENA.MIT.EDU' not found` | Sin `/d:`, FreeRDP usa el dominio Kerberos por defecto de `krb5` | Añadir `/d:EMPRESA` (o `/d:.` para una cuenta local) |
+| xrdp en Kali cierra la sesión justo después de entrar | El mismo usuario tiene abierta la sesión gráfica en la consola, o xrdp no sabe qué escritorio lanzar | Cerrar la sesión de consola (`loginctl terminate-session`) y `echo xfce4-session > ~/.xsession` |
